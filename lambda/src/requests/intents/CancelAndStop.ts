@@ -10,7 +10,7 @@ export const CancelAndStopIntentHandler: RequestHandler = {
     );
   },
   handle(handlerInput) {
-    const speechText = handlerInput.t("GOODBYE_MSG", { name: "" });
+    const speechText = handlerInput.t("GOODBYE_MSG");
 
     return handlerInput.responseBuilder
       .speak(speechText)
