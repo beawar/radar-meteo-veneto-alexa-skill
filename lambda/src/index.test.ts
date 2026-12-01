@@ -1,6 +1,13 @@
 import fetch from "cross-fetch";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { intentRequest, launchRequest } from "./test/envelope";
+import {
+  TEST_API_ACCESS_TOKEN,
+  TEST_DEVICE_ID,
+  TEST_PERSON_ID,
+  TEST_USER_ID,
+  intentRequest,
+  launchRequest,
+} from "./test/envelope";
 import { invokeSkill } from "./test/invoke";
 import { reportXml } from "./test/report-fixture";
 
@@ -138,6 +145,30 @@ describe("showing the radar", () => {
       "Questa funzionalità non è disponibile su questo dispositivo.",
     );
     expect(response.response.directives ?? []).toHaveLength(0);
+  });
+});
+
+describe("request logging", () => {
+  it("never writes the api access token or any personal id to the logs", async () => {
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => undefined);
+
+    try {
+      await invokeSkill(intentRequest("AMAZON.HelpIntent"));
+
+      const logged = logSpy.mock.calls
+        .map((args) => args.map(String).join(" "))
+        .join("\n");
+
+      expect(logged).not.toContain(TEST_API_ACCESS_TOKEN);
+      expect(logged).not.toContain(TEST_USER_ID);
+      expect(logged).not.toContain(TEST_DEVICE_ID);
+      expect(logged).not.toContain(TEST_PERSON_ID);
+      // still keeps what is useful for debugging
+      expect(logged).toContain("AMAZON.HelpIntent");
+      expect(logged).toContain("IntentRequest");
+    } finally {
+      logSpy.mockRestore();
+    }
   });
 });
 
