@@ -15,7 +15,8 @@ export const LocalisationRequestInterceptor: RequestInterceptor = {
     function localise(...args: Parameters<i18n.TFunction>) {
       const value: string | string[] = i18n.t(...args);
       if (Array.isArray(value)) {
-        return value[Math.floor(Math.random() * value.length)] ?? "";
+        const options: string[] = value;
+        return options[Math.floor(Math.random() * options.length)] ?? "";
       }
       return value;
     }
