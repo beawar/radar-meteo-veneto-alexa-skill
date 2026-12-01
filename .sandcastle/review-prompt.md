@@ -48,7 +48,7 @@ If you find improvements to make:
 
 1. Make the changes directly on this branch
 2. Run tests and type checking to ensure nothing is broken
-3. Commit describing the refinements
+3. Commit describing the refinements, as a Conventional Commit that follows the "Commits" section of `.sandcastle/CODING_STANDARDS.md`. Also check that the commits on this branch follow it, in particular that none that changes production code is typed `test` or `ci`; if one does, say so in your refinements commit body.
 
 If the code is already clean and well-structured, do nothing.
 

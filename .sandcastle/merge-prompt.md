@@ -11,7 +11,7 @@ For each branch:
 3. After resolving conflicts, run `npm run typecheck` and `npm run test` to verify everything works
 4. If tests fail, fix the issues before proceeding to the next branch
 
-After all branches are merged, make a single commit summarizing the merge.
+After all branches are merged, make a single commit summarizing the merge. Its message must be a Conventional Commit following `.sandcastle/CODING_STANDARDS.md`, for example `chore: merge sandcastle branches`.
 
 # CLOSE ISSUES
 

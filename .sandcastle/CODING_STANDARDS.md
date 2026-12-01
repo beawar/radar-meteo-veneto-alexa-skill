@@ -26,3 +26,15 @@ Follow ADR 0001.
 - `requests/` holds Alexa request handlers, `model/` fetches and parses ARPAV data, `view/` builds APL documents and speech, `interceptors/` holds cross-cutting behaviour. Keep new code in the matching folder.
 - Handlers stay thin: they decide what to say or show and delegate fetching and formatting to `model/` and `view/`.
 - Prefer small, focused changes. Do not refactor code unrelated to the issue.
+
+## Commits
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) strictly: `type(scope): subject`, with the scope optional.
+
+- Types: `feat`, `fix`, `refactor`, `perf`, `docs`, `style`, `build`, `chore`, `revert`, `test`, `ci`.
+- Pick the type from what the commit does to the shipped skill, not from the files it happens to touch:
+  - A commit that changes production code (anything that ships in `lambda/src`, excluding tests and `lambda/src/test/`) must be `feat`, `fix`, `refactor` or `perf`. It is never `test`, `ci` or `chore`, even when it adds tests alongside.
+  - `test` is only for commits that change tests, fixtures or test helpers and nothing else. `ci` is only for CI configuration (there is none yet) and Husky or lint-staged hooks.
+  - If one piece of work changes production code and tests, either use the production type for the whole commit or split it, with the tests in a separate `test:` commit. Never hide a behaviour change in a `test:` commit.
+- The subject is imperative, lowercase and at most 72 characters, with no trailing full stop. Do not add prefixes such as `RALPH:`.
+- Put the reason for the change, key decisions and blockers in the body. Reference the issue with a `Refs #<id>` line in the body, never in the subject.
