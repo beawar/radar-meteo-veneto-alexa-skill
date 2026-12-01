@@ -13,5 +13,5 @@ One area's section of the Weather Report. The skill reads the entry for Veneto a
 _Avoid_: Bulletin, region report
 
 **Radar**:
-The live weather radar image or video for Veneto that the skill shows on screen-capable devices.
-_Avoid_: Map, satellite
+A sequence of recent rain-radar images, shown in order from oldest to newest, that gives an overview of how rain is developing over the radar's coverage area.
+_Avoid_: Map, satellite, video
