@@ -12,4 +12,4 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 
 ## Commits
 
-Conventional Commits, strictly. A commit that changes production code is `feat`, `fix`, `refactor` or `perf`, never `test` or `ci`. Details in `.sandcastle/CODING_STANDARDS.md`.
+Conventional Commits, strictly, for commits and for pull request titles (PRs are squash merged, so the title is the commit on `master`). A change that touches production code is `feat`, `fix`, `refactor` or `perf`, never `test` or `ci`. Details in `.sandcastle/CODING_STANDARDS.md`.

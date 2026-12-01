@@ -31,6 +31,8 @@ Follow ADR 0001.
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) strictly: `type(scope): subject`, with the scope optional.
 
+This repo squash merges, so the **pull request title** becomes the commit on `master` and must follow every rule below. Judge the type from the PR's overall effect: if the PR changes production code it is `feat`, `fix`, `refactor` or `perf`, even when most of the diff is tests. Individual commits on a branch should follow the rules too, but the PR title is what counts.
+
 - Types: `feat`, `fix`, `refactor`, `perf`, `docs`, `style`, `build`, `chore`, `revert`, `test`, `ci`.
 - Pick the type from what the commit does to the shipped skill, not from the files it happens to touch:
   - A commit that changes production code (anything that ships in `lambda/src`, excluding tests and `lambda/src/test/`) must be `feat`, `fix`, `refactor` or `perf`. It is never `test`, `ci` or `chore`, even when it adds tests alongside.
