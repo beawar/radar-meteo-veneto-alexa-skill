@@ -76,6 +76,18 @@ describe("reading the weather report", () => {
     expect(response.response.directives ?? []).toHaveLength(0);
   });
 
+  it("speaks the report without stray commas or empty sentences", async () => {
+    respondWithReport(reportXml);
+
+    const response = await invokeSkill(
+      intentRequest("ReadWeatherReportIntent"),
+    );
+    const speech = speechOf(response);
+
+    expect(speech).not.toContain("</p> , <p>");
+    expect(speech).not.toMatch(/<s>\s*<\/s>/);
+  });
+
   it("also shows the report on devices with a screen", async () => {
     respondWithReport(reportXml);
 
