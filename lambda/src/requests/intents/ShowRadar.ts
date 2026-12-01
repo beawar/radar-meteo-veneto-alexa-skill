@@ -12,7 +12,6 @@ export const ShowRadarIntentHandler: RequestHandler = {
     );
   },
   handle(handlerInput) {
-    // get the src of radar images as an array
     const imagesSrc = buildRadarUrls();
 
     handlerInput.responseBuilder.speak(
