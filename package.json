@@ -1,4 +1,5 @@
 {
+  "name": "radar-meteo-veneto-alexa-skill",
   "type": "module",
   "devDependencies": {
     "@ai-hero/sandcastle": "^0.16.1",
