@@ -9,12 +9,7 @@ export const languageStrings = {
       WELCOME_BACK_MSG: "Ciao di nuovo, {{name}}! ",
       REPROMPT_MSG:
         "Se non sai cosa fare, prova a chiedermi aiuto. Se vuoi uscire dimmi pure stop",
-      GOODBYE_MSG: [
-        "A presto, {{name}}! ",
-        "Ciao {{name}}! ",
-        "Arrivederci {{name}}! ",
-        "A dopo {{name}}! ",
-      ],
+      GOODBYE_MSG: ["A presto! ", "Ciao! ", "Arrivederci! ", "A dopo! "],
       REFLECTOR_MSG: "Hai invocato l'intento {{intent}}",
       FALLBACK_MSG: "Perdonami, penso di non aver capito bene. Riprova.",
       ERROR_MSG: "Scusa, c'è stato un errore. Riprova.",

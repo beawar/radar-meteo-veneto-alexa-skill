@@ -85,6 +85,18 @@ describe("launch, help and stop", () => {
       expect(response.response.shouldEndSession).toBe(true);
     },
   );
+
+  it.each(["AMAZON.StopIntent", "AMAZON.CancelIntent"])(
+    "says a clean Italian goodbye with no empty name on %s",
+    async (intent) => {
+      const response = await invokeSkill(intentRequest(intent));
+      const speech = speechOf(response);
+
+      expect(speech).not.toContain("{{");
+      expect(speech).not.toMatch(/\s!/); // no stray space (or comma + space) before "!"
+      expect(speech).toMatch(/(A presto|Ciao|Arrivederci|A dopo)!/);
+    },
+  );
 });
 
 describe("reading the weather report", () => {
