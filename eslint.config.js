@@ -40,6 +40,6 @@ export default tseslint.config(
     },
   },
   {
-    ignores: ["lambda/dist"],
+    ignores: ["lambda/dist", ".sandcastle"],
   },
 );

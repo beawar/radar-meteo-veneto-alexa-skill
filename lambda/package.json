@@ -6,10 +6,11 @@
   "scripts": {
     "build": "npm run clean && npm run compile",
     "clean": "rm -r dist || true",
-    "compile": "tsc --build tsconfig.json",
+    "compile": "tsc --build tsconfig.build.json",
     "deploy": "cd .. && npm run deploy",
     "start": "npm run build && cd .. && ask run",
-    "type-check": "tsc"
+    "type-check": "tsc",
+    "test": "vitest run"
   },
   "author": "Amazon Alexa",
   "license": "Apache License",
@@ -30,6 +31,7 @@
     "@types/he": "^1.2.3",
     "@types/xml2js": "^0.4.14",
     "ask-sdk-local-debug": "^1.1.0",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "vitest": "^5.1.2"
   }
 }

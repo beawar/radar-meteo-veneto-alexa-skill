@@ -17,7 +17,8 @@
     "lint": "eslint .",
     "start": "npm run start --prefix lambda",
     "predeploy": "npm run build",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test": "npm test --prefix lambda"
   },
   "dependencies": {
     "zod": "^4.6.7"
