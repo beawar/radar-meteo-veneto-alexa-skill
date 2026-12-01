@@ -74,6 +74,8 @@ const installHooks = {
       { command: "npm install" },
       // the Lambda code is its own package with its own dependencies
       { command: "npm install --prefix lambda" },
+      // eslint lints scripts/, which also has its own dependencies
+      { command: "npm install --prefix scripts" },
     ],
   },
 };
@@ -82,7 +84,11 @@ const installHooks = {
 // sandbox starts. Avoids a full npm install from scratch; the hook above
 // handles platform-specific binaries and any packages added since the last
 // copy. Safe only with a worktree — never pair this with a head bind-mount.
-const copyToWorktree = ["node_modules", "lambda/node_modules"];
+const copyToWorktree = [
+  "node_modules",
+  "lambda/node_modules",
+  "scripts/node_modules",
+];
 
 // ---------------------------------------------------------------------------
 // Main loop

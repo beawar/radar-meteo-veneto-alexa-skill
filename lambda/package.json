@@ -9,7 +9,7 @@
     "compile": "tsc --build tsconfig.build.json",
     "deploy": "cd .. && npm run deploy",
     "start": "npm run build && cd .. && ask run",
-    "type-check": "tsc",
+    "type-check": "tsc --noEmit",
     "test": "vitest run"
   },
   "author": "Amazon Alexa",
