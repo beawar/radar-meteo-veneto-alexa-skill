@@ -17,8 +17,6 @@ function speechOf(response: Awaited<ReturnType<typeof invokeSkill>>) {
 }
 
 beforeEach(() => {
-  vi.spyOn(console, "log").mockImplementation(() => undefined);
-  vi.spyOn(console, "error").mockImplementation(() => undefined);
   fetchMock.mockReset();
 });
 

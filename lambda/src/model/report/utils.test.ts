@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { reportXml } from "../../test/report-fixture";
 import { findReportEntry, parseReportXmlToObj } from "./utils";
 
@@ -19,7 +19,6 @@ describe("report parsing", () => {
   });
 
   it("returns undefined for invalid XML", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
 
     expect(await parseReportXmlToObj("<previsioni><oops>")).toBeUndefined();
   });
