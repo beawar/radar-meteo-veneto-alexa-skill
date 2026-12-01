@@ -27,16 +27,14 @@ Follow ADR 0001.
 - Handlers stay thin: they decide what to say or show and delegate fetching and formatting to `model/` and `view/`.
 - Prefer small, focused changes. Do not refactor code unrelated to the issue.
 
-## Commits
+## Pull request titles
 
-Use [Conventional Commits](https://www.conventionalcommits.org/) strictly: `type(scope): subject`, with the scope optional.
-
-This repo squash merges, so the **pull request title** becomes the commit on `master` and must follow every rule below. Judge the type from the PR's overall effect: if the PR changes production code it is `feat`, `fix`, `refactor` or `perf`, even when most of the diff is tests. Individual commits on a branch should follow the rules too, but the PR title is what counts.
+This repo squash merges, so the **pull request title** becomes the commit on `master`. It must follow [Conventional Commits](https://www.conventionalcommits.org/) strictly: `type(scope): subject`, with the scope optional. Commits on a working branch are not held to this; use whatever format the prompts ask for.
 
 - Types: `feat`, `fix`, `refactor`, `perf`, `docs`, `style`, `build`, `chore`, `revert`, `test`, `ci`.
-- Pick the type from what the commit does to the shipped skill, not from the files it happens to touch:
-  - A commit that changes production code (anything that ships in `lambda/src`, excluding tests and `lambda/src/test/`) must be `feat`, `fix`, `refactor` or `perf`. It is never `test`, `ci` or `chore`, even when it adds tests alongside.
-  - `test` is only for commits that change tests, fixtures or test helpers and nothing else. `ci` is only for CI configuration (there is none yet) and Husky or lint-staged hooks.
-  - If one piece of work changes production code and tests, either use the production type for the whole commit or split it, with the tests in a separate `test:` commit. Never hide a behaviour change in a `test:` commit.
-- The subject is imperative, lowercase and at most 72 characters, with no trailing full stop. Do not add prefixes such as `RALPH:`.
-- Put the reason for the change, key decisions and blockers in the body. Reference the issue with a `Refs #<id>` line in the body, never in the subject.
+- Pick the type from the PR's overall effect on the shipped skill, not from the files it touches:
+  - A PR that changes production code (anything that ships in `lambda/src`, excluding tests and `lambda/src/test/`) must be `feat`, `fix`, `refactor` or `perf`. It is never `test`, `ci` or `chore`, even when most of the diff is tests.
+  - `test` is only for PRs that change tests, fixtures or test helpers and nothing else. `ci` is only for CI configuration (there is none yet) and Husky or lint-staged hooks.
+  - If a PR mixes a behaviour change with unrelated work, split it.
+- The subject is imperative, lowercase and at most 72 characters, with no trailing full stop.
+- Re-check the title whenever the PR changes after it is opened. If new commits change what the PR does, for example a test-only PR that now also fixes production code, update the title before merging.

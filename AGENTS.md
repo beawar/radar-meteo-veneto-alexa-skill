@@ -10,6 +10,6 @@ Issues are tracked in GitHub Issues on beawar/radar-meteo-veneto-alexa-skill, vi
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
-## Commits
+## Pull request titles
 
-Conventional Commits, strictly, for commits and for pull request titles (PRs are squash merged, so the title is the commit on `master`). A change that touches production code is `feat`, `fix`, `refactor` or `perf`, never `test` or `ci`. Details in `.sandcastle/CODING_STANDARDS.md`.
+PRs are squash merged, so the title is the commit on `master`. It must be a strict Conventional Commit, and a PR that touches production code is `feat`, `fix`, `refactor` or `perf`, never `test` or `ci`. Re-check the title whenever the PR is updated. Commits on a working branch are not held to this. Details in `.sandcastle/CODING_STANDARDS.md`.

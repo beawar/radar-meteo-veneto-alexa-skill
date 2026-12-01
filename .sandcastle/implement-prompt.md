@@ -39,12 +39,13 @@ Before committing, run `npm run typecheck` and `npm run test` to ensure the test
 
 # COMMIT
 
-Make a git commit. Follow the "Commits" section of `.sandcastle/CODING_STANDARDS.md` strictly: a Conventional Commit, where a commit that changes production code is never typed `test` or `ci`. The message must:
+Make a git commit. The commit message must:
 
-1. Have a Conventional Commit subject (no `RALPH:` prefix)
-2. Reference the issue with a `Refs #<id>` line in the body
-3. Describe key decisions made in the body
-4. Note any blockers or notes for the next iteration
+1. Start with `RALPH:` prefix
+2. Include task completed + PRD reference
+3. Key decisions made
+4. Files changed
+5. Blockers or notes for next iteration
 
 Keep it concise.
 
