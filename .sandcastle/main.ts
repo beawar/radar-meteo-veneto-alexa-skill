@@ -69,14 +69,20 @@ const MAX_ITERATIONS = 10;
 // there would rewrite the host's node_modules — e.g. Linux native binaries
 // on macOS, or packages removed from the host tree.
 const installHooks = {
-  sandbox: { onSandboxReady: [{ command: "npm install" }] },
+  sandbox: {
+    onSandboxReady: [
+      { command: "npm install" },
+      // the Lambda code is its own package with its own dependencies
+      { command: "npm install --prefix lambda" },
+    ],
+  },
 };
 
 // Copy node_modules from the host into the worktree before each execute
 // sandbox starts. Avoids a full npm install from scratch; the hook above
 // handles platform-specific binaries and any packages added since the last
 // copy. Safe only with a worktree — never pair this with a head bind-mount.
-const copyToWorktree = ["node_modules"];
+const copyToWorktree = ["node_modules", "lambda/node_modules"];
 
 // ---------------------------------------------------------------------------
 // Main loop

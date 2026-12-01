@@ -18,7 +18,8 @@
     "start": "npm run start --prefix lambda",
     "predeploy": "npm run build",
     "prepare": "husky",
-    "test": "npm test --prefix lambda"
+    "test": "npm test --prefix lambda",
+    "typecheck": "npm run type-check --prefix lambda"
   },
   "dependencies": {
     "zod": "^4.6.7"
