@@ -78,8 +78,10 @@ export function parseReportObjToSpeech(
       buildSentence(`${entry.titleText}:`),
       ...entry.contentText
         .split(".")
+        .map((sentence) => sentence.trim())
+        .filter((sentence) => sentence.length > 0)
         .map((sentence) => buildSentence(sentence)),
     );
   });
-  return speechText.join();
+  return speechText.join("");
 }
