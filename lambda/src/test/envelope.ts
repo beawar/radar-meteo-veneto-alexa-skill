@@ -59,3 +59,21 @@ export function intentRequest(name: string, options: EnvelopeOptions = {}) {
     options,
   );
 }
+
+export function sessionEndedRequest(options: EnvelopeOptions = {}) {
+  return baseEnvelope(
+    { type: "SessionEndedRequest", ...requestBase, reason: "USER_INITIATED" },
+    options,
+  );
+}
+
+/**
+ * A request type no handler claims. The SDK then fails to find a handler, which
+ * is the error the ErrorHandler is there to catch.
+ */
+export function unhandledRequest(options: EnvelopeOptions = {}) {
+  return baseEnvelope(
+    { type: "SessionResumedRequest", ...requestBase },
+    options,
+  );
+}
