@@ -16,6 +16,23 @@ function speechOf(response: Awaited<ReturnType<typeof invokeSkill>>) {
   return outputSpeech?.type === "SSML" ? outputSpeech.ssml : "";
 }
 
+interface RadarRenderDocument {
+  type: string;
+  datasources: {
+    radarImagesData: { properties: { images: { url: string }[] } };
+  };
+}
+
+/** Pulls the radar image URLs out of the APL directive, dropping the cache-busting timestamp. */
+function radarImageUrlsOf(response: Awaited<ReturnType<typeof invokeSkill>>) {
+  const directive = response.response.directives?.[0] as
+    | RadarRenderDocument
+    | undefined;
+  return directive?.datasources.radarImagesData.properties.images.map(
+    ({ url }) => url.split("?")[0],
+  );
+}
+
 beforeEach(() => {
   fetchMock.mockReset();
 });
@@ -89,6 +106,38 @@ describe("reading the weather report", () => {
     );
 
     expect(speechOf(response)).toContain("Scusa, c'è stato un errore");
+  });
+});
+
+describe("showing the radar", () => {
+  // Oldest to newest: the ARPAV teolo radar frames run from 6 (oldest) down to 1 (newest).
+  const expectedRadarImageUrls = [
+    "https://www.arpa.veneto.it/bollettini/meteo/radar/imgs/teolo/6_BASE.jpg",
+    "https://www.arpa.veneto.it/bollettini/meteo/radar/imgs/teolo/5_BASE.jpg",
+    "https://www.arpa.veneto.it/bollettini/meteo/radar/imgs/teolo/4_BASE.jpg",
+    "https://www.arpa.veneto.it/bollettini/meteo/radar/imgs/teolo/3_BASE.jpg",
+    "https://www.arpa.veneto.it/bollettini/meteo/radar/imgs/teolo/2_BASE.jpg",
+    "https://www.arpa.veneto.it/bollettini/meteo/radar/imgs/teolo/1_BASE.jpg",
+  ];
+
+  it("plays the six radar images oldest to newest on a device with a screen", async () => {
+    const response = await invokeSkill(
+      intentRequest("ShowRadarIntent", { supportsAPL: true }),
+    );
+
+    expect(response.response.directives?.[0]?.type).toBe(
+      "Alexa.Presentation.APL.RenderDocument",
+    );
+    expect(radarImageUrlsOf(response)).toEqual(expectedRadarImageUrls);
+  });
+
+  it("tells the user the feature is unavailable on a device without a screen", async () => {
+    const response = await invokeSkill(intentRequest("ShowRadarIntent"));
+
+    expect(speechOf(response)).toContain(
+      "Questa funzionalità non è disponibile su questo dispositivo.",
+    );
+    expect(response.response.directives ?? []).toHaveLength(0);
   });
 });
 
