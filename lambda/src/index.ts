@@ -6,7 +6,6 @@ import { HelpIntentHandler } from "./requests/intents/Help";
 import { CancelAndStopIntentHandler } from "./requests/intents/CancelAndStop";
 import { SessionEndedRequestHandler } from "./requests/SessionEnded";
 import { FallbackIntentHandler } from "./requests/intents/Fallback";
-import { IntentReflectorHandler } from "./requests/IntentReflector";
 import { ErrorHandler } from "./handlers/ErrorHandler";
 import {
   LoggingRequestInterceptor,
@@ -31,7 +30,6 @@ export const handler = SkillBuilders.custom()
     CancelAndStopIntentHandler,
     SessionEndedRequestHandler,
     FallbackIntentHandler,
-    IntentReflectorHandler,
   )
   .addErrorHandlers(ErrorHandler)
   .addRequestInterceptors(

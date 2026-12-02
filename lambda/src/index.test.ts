@@ -39,8 +39,7 @@ interface RadarRenderDocument {
 /** Pulls the radar image URLs out of the APL directive, dropping the cache-busting timestamp. */
 function radarImageUrlsOf(response: Awaited<ReturnType<typeof invokeSkill>>) {
   const directive = response.response.directives?.[0] as
-    | RadarRenderDocument
-    | undefined;
+    RadarRenderDocument | undefined;
   return directive?.datasources.radarImagesData.properties.images.map(
     ({ url }) => url.split("?")[0],
   );
@@ -66,8 +65,7 @@ interface ReportRenderDocument {
 /** Pulls the weather-report APL directive's datasource out of the response. */
 function reportViewerDataOf(response: Awaited<ReturnType<typeof invokeSkill>>) {
   const directive = response.response.directives?.[0] as
-    | ReportRenderDocument
-    | undefined;
+    ReportRenderDocument | undefined;
   return directive?.datasources.reportReaderData.properties;
 }
 
@@ -111,11 +109,13 @@ describe("launch, help and stop", () => {
     },
   );
 
-  it("interpolates the intent name when reflecting an unknown intent", async () => {
-    const response = await invokeSkill(intentRequest("SomeUnknownIntent"));
+  it("never speaks an internal intent name back to the user", async () => {
+    const response = await invokeSkill(
+      intentRequest("AMAZON.NavigateHomeIntent"),
+    );
     const speech = speechOf(response);
 
-    expect(speech).toContain("Hai invocato l'intento SomeUnknownIntent");
+    expect(speech).not.toContain("AMAZON.NavigateHomeIntent");
     expect(speech).not.toContain("{{");
   });
 });
@@ -326,20 +326,22 @@ describe("showing the radar", () => {
   });
 });
 
-describe("falling back and reflecting unknown intents", () => {
-  it("answers an unrecognised intent with the fallback message and keeps the session open", async () => {
+describe("falling back on unrecognised intents", () => {
+  it("answers the fallback intent with the fallback message and keeps the session open", async () => {
     const response = await invokeSkill(intentRequest("AMAZON.FallbackIntent"));
 
     expect(speechOf(response)).toContain("penso di non aver capito bene");
     expect(response.response.shouldEndSession).toBe(false);
   });
 
-  it("reflects an unknown intent back with its name", async () => {
+  it("answers an intent with no specific handler like the fallback intent", async () => {
     const response = await invokeSkill(intentRequest("SomeMysteryIntent"));
+    const speech = speechOf(response);
 
-    expect(speechOf(response)).toContain(
-      "Hai invocato l'intento SomeMysteryIntent",
-    );
+    expect(speech).toContain("penso di non aver capito bene");
+    expect(speech).not.toContain("SomeMysteryIntent");
+    expect(response.response.reprompt?.outputSpeech).toBeDefined();
+    expect(response.response.shouldEndSession).toBe(false);
   });
 });
 
