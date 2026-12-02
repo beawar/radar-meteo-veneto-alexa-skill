@@ -19,7 +19,6 @@ describe("report parsing", () => {
   });
 
   it("returns undefined for invalid XML", async () => {
-
     expect(await parseReportXmlToObj("<previsioni><oops>")).toBeUndefined();
   });
 
@@ -44,8 +43,6 @@ describe("report parsing", () => {
 
     const report = await parseReportXmlToObj(xml);
 
-    expect(report && findReportEntry(report, "MV")?._name).toBe(
-      "Meteo Veneto",
-    );
+    expect(report && findReportEntry(report, "MV")?._name).toBe("Meteo Veneto");
   });
 });

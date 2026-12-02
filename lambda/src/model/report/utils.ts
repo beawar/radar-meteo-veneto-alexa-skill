@@ -44,7 +44,9 @@ export async function fetchReport() {
   try {
     const response = await fetch(REPORT_XML_URL, { signal: controller.signal });
     if (!response.ok) {
-      console.log(`Unexpected report response status: ${String(response.status)}`);
+      console.log(
+        `Unexpected report response status: ${String(response.status)}`,
+      );
       return null;
     }
     return await response.text();
