@@ -2,7 +2,7 @@ import fetch from "cross-fetch";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { intentRequest, launchRequest } from "./test/envelope";
 import { invokeSkill } from "./test/invoke";
-import { reportXml } from "./test/report-fixture";
+import { reportWithWarningXml, reportXml } from "./test/report-fixture";
 
 vi.mock("cross-fetch", () => ({ default: vi.fn() }));
 const fetchMock = vi.mocked(fetch);
@@ -31,6 +31,31 @@ function radarImageUrlsOf(response: Awaited<ReturnType<typeof invokeSkill>>) {
   return directive?.datasources.radarImagesData.properties.images.map(
     ({ url }) => url.split("?")[0],
   );
+}
+
+interface ReportRenderDocument {
+  type: string;
+  datasources: {
+    reportReaderData: {
+      properties: {
+        headerTitle: string;
+        headerSubtitle: string;
+        headerAttributionImage: string;
+        attributionName: string;
+        attributionWebsite: string;
+        images: (string | undefined)[];
+        content: { titleText: string; contentText: string }[];
+      };
+    };
+  };
+}
+
+/** Pulls the weather-report APL directive's datasource out of the response. */
+function reportViewerDataOf(response: Awaited<ReturnType<typeof invokeSkill>>) {
+  const directive = response.response.directives?.[0] as
+    | ReportRenderDocument
+    | undefined;
+  return directive?.datasources.reportReaderData.properties;
 }
 
 beforeEach(() => {
@@ -85,6 +110,78 @@ describe("reading the weather report", () => {
 
     expect(response.response.directives?.[0]?.type).toBe(
       "Alexa.Presentation.APL.RenderDocument",
+    );
+  });
+
+  it("titles the report viewer with the Report Entry's title and name", async () => {
+    respondWithReport(reportXml);
+
+    const response = await invokeSkill(
+      intentRequest("ReadWeatherReportIntent", { supportsAPL: true }),
+    );
+
+    const data = reportViewerDataOf(response);
+    expect(data?.headerTitle).toBe("Bollettino del  1 dicembre");
+    expect(data?.headerSubtitle).toBe("Meteo Veneto");
+  });
+
+  it("credits ARPAV with its logo in the report viewer", async () => {
+    respondWithReport(reportXml);
+
+    const response = await invokeSkill(
+      intentRequest("ReadWeatherReportIntent", { supportsAPL: true }),
+    );
+
+    const data = reportViewerDataOf(response);
+    expect(data?.attributionName).toBe("ARPAV");
+    expect(data?.attributionWebsite).toBe("www.arpa.veneto.it");
+    expect(data?.headerAttributionImage).toBe(
+      "https://www.arpa.veneto.it/logo_arpav.png",
+    );
+  });
+
+  it("shows today's forecast map in the report viewer", async () => {
+    respondWithReport(reportXml);
+
+    const response = await invokeSkill(
+      intentRequest("ReadWeatherReportIntent", { supportsAPL: true }),
+    );
+
+    expect(reportViewerDataOf(response)?.images).toEqual([
+      "https://meteo.arpa.veneto.it/meteo/bollettini/it/images/map_MV_0.png.jpg",
+    ]);
+  });
+
+  it("omits the empty warning and particular-phenomena sections", async () => {
+    respondWithReport(reportXml);
+
+    const response = await invokeSkill(
+      intentRequest("ReadWeatherReportIntent", { supportsAPL: true }),
+    );
+
+    const data = reportViewerDataOf(response);
+    expect(data?.content.map((section) => section.titleText)).toEqual([
+      "Evoluzione generale",
+      "Il tempo oggi",
+    ]);
+  });
+
+  it("lists every section in order when the report carries a warning", async () => {
+    respondWithReport(reportWithWarningXml);
+
+    const response = await invokeSkill(
+      intentRequest("ReadWeatherReportIntent", { supportsAPL: true }),
+    );
+
+    const data = reportViewerDataOf(response);
+    expect(data?.content.map((section) => section.titleText)).toEqual([
+      "Evoluzione generale",
+      "Avviso",
+      "Fenomeni particolari",
+      "Il tempo oggi",
+    ]);
+    expect(data?.content[1]?.contentText).toContain(
+      "Avviso di criticità idrogeologica",
     );
   });
 
