@@ -1,5 +1,11 @@
 import type { RequestEnvelope } from "ask-sdk-model";
 
+// Fake personal data the envelope carries, so tests can assert it never reaches the logs.
+export const TEST_USER_ID = "amzn1.ask.account.test";
+export const TEST_DEVICE_ID = "amzn1.ask.device.test";
+export const TEST_PERSON_ID = "amzn1.ask.person.test";
+export const TEST_API_ACCESS_TOKEN = "Atza|fake-api-access-token";
+
 interface EnvelopeOptions {
   sessionAttributes?: Record<string, unknown>;
   supportsAPL?: boolean;
@@ -16,16 +22,18 @@ function baseEnvelope(
       sessionId: "amzn1.echo-api.session.test",
       application: { applicationId: "amzn1.ask.skill.test" },
       attributes: sessionAttributes,
-      user: { userId: "amzn1.ask.account.test" },
+      user: { userId: TEST_USER_ID },
     },
     context: {
       System: {
         application: { applicationId: "amzn1.ask.skill.test" },
-        user: { userId: "amzn1.ask.account.test" },
+        user: { userId: TEST_USER_ID },
+        person: { personId: TEST_PERSON_ID },
+        apiAccessToken: TEST_API_ACCESS_TOKEN,
         // empty on purpose: progressive-response calls then fail fast and locally instead of reaching Alexa
         apiEndpoint: "",
         device: {
-          deviceId: "amzn1.ask.device.test",
+          deviceId: TEST_DEVICE_ID,
           supportedInterfaces: supportsAPL
             ? {
                 "Alexa.Presentation.APL": { runtime: { maxVersion: "2023.3" } },
