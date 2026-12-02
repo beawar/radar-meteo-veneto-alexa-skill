@@ -97,6 +97,14 @@ describe("launch, help and stop", () => {
       expect(speech).toMatch(/(A presto|Ciao|Arrivederci|A dopo)!/);
     },
   );
+
+  it("interpolates the intent name when reflecting an unknown intent", async () => {
+    const response = await invokeSkill(intentRequest("SomeUnknownIntent"));
+    const speech = speechOf(response);
+
+    expect(speech).toContain("Hai invocato l'intento SomeUnknownIntent");
+    expect(speech).not.toContain("{{");
+  });
 });
 
 describe("reading the weather report", () => {
