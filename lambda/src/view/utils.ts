@@ -32,7 +32,3 @@ export function supportsAPL(handlerInput: HandlerInput) {
     handlerInput.requestEnvelope.context.System.device?.supportedInterfaces;
   return !!supportedInterfaces?.["Alexa.Presentation.APL"];
 }
-
-export function supportsAPLA(handlerInput: HandlerInput) {
-  return supportsAPL(handlerInput);
-}
