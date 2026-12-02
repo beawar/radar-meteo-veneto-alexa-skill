@@ -41,8 +41,18 @@ function htmlToString(html: string) {
   return html ? html.replace(/(<([^>]+)>)/gi, "").replace(/\s+/gim, " ") : "";
 }
 
+// XML-escape feed text before it goes into SSML. "&" is replaced first so the
+// "&" we introduce for "<"/">" is not escaped again. The SSML tags the code
+// adds itself are appended afterwards, so they are never touched by this.
+function escapeXml(text: string) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 export function buildSentence(...str: string[]) {
-  return ` <s>${htmlToString(str.join(" ").trim())}</s> `;
+  return ` <s>${escapeXml(htmlToString(str.join(" ").trim()))}</s> `;
 }
 
 export function buildParagraph(...str: string[]) {

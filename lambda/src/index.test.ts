@@ -39,8 +39,7 @@ interface RadarRenderDocument {
 /** Pulls the radar image URLs out of the APL directive, dropping the cache-busting timestamp. */
 function radarImageUrlsOf(response: Awaited<ReturnType<typeof invokeSkill>>) {
   const directive = response.response.directives?.[0] as
-    | RadarRenderDocument
-    | undefined;
+    RadarRenderDocument | undefined;
   return directive?.datasources.radarImagesData.properties.images.map(
     ({ url }) => url.split("?")[0],
   );
@@ -66,8 +65,7 @@ interface ReportRenderDocument {
 /** Pulls the weather-report APL directive's datasource out of the response. */
 function reportViewerDataOf(response: Awaited<ReturnType<typeof invokeSkill>>) {
   const directive = response.response.directives?.[0] as
-    | ReportRenderDocument
-    | undefined;
+    ReportRenderDocument | undefined;
   return directive?.datasources.reportReaderData.properties;
 }
 
@@ -161,6 +159,28 @@ describe("reading the weather report", () => {
 
     expect(speech).toContain("1.5 gradi");
     expect(speech).not.toMatch(/1<\/s>\s*<s>5/);
+  });
+
+  it("escapes XML special characters from the feed so the SSML stays valid", async () => {
+    respondWithReport(
+      reportXml.replace(
+        "Cielo generalmente sereno",
+        "sole &amp; nebbia con visibilità &lt; 500 m",
+      ),
+    );
+
+    const response = await invokeSkill(
+      intentRequest("ReadWeatherReportIntent"),
+    );
+    const speech = speechOf(response);
+
+    expect(speech).toContain("sole &amp; nebbia");
+    expect(speech).toContain("visibilità &lt; 500 m");
+    // Strip the SSML tags the code/SDK add themselves; no raw "<" or
+    // unescaped "&" from the feed may survive.
+    const textOnly = speech.replace(/<\/?(speak|p|s)>/g, "");
+    expect(textOnly).not.toContain("<");
+    expect(textOnly).not.toMatch(/&(?!amp;|lt;|gt;)/);
   });
 
   it("also shows the report on devices with a screen", async () => {
