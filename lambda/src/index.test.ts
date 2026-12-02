@@ -307,6 +307,27 @@ describe("ending the session and handling errors", () => {
   });
 });
 
+describe("handling an unexpected error", () => {
+  it("logs the error details and still speaks the error message", async () => {
+    // Valid XML the parser accepts but that lacks the expected report
+    // structure, so building the Report Entry throws a TypeError that no
+    // handler catches and the ErrorHandler takes over.
+    respondWithReport("<data><x>1</x></data>");
+    const logSpy = vi.spyOn(console, "log").mockReturnValue(undefined);
+
+    const response = await invokeSkill(
+      intentRequest("ReadWeatherReportIntent"),
+    );
+
+    const logged = logSpy.mock.calls.map((call) => String(call[0])).join("\n");
+    expect(logged).toContain("TypeError");
+    expect(logged).toContain("Cannot read properties of undefined");
+    expect(speechOf(response)).toContain("Scusa, c'è stato un errore");
+
+    logSpy.mockRestore();
+  });
+});
+
 describe("repeating", () => {
   it("repeats the last thing the skill said", async () => {
     respondWithReport(reportXml);
