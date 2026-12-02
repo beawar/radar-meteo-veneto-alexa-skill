@@ -4,10 +4,9 @@ import { handler } from "../index";
 /** Runs the skill's Lambda handler, which is callback based, as a promise. */
 export function invokeSkill(event: RequestEnvelope) {
   return new Promise<ResponseEnvelope>((resolve, reject) => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call
-    handler(event, {}, (error: unknown, response: ResponseEnvelope) => {
+    handler(event, {}, (error: Error | null, response: ResponseEnvelope) => {
       if (error) {
-        reject(error as Error);
+        reject(error);
       } else {
         resolve(response);
       }
