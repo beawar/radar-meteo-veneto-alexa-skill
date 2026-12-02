@@ -51,6 +51,11 @@ export const REPORT_ENTRY = {
 export const REPORT_XML_URL =
   "https://www.arpa.veneto.it/risorse/data-bollettini/meteo/bollettini/it/xml/bollettino_utenti.xml";
 
+// Abort the Weather Report download after this long. Kept comfortably below
+// Alexa's ~8s response limit so the user hears the friendly error instead of a
+// skill failure when ARPAV hangs.
+export const REPORT_FETCH_TIMEOUT_MS = 5000;
+
 export const LOGO_URL = "https://www.arpa.veneto.it/logo_arpav.png";
 
 export const ATTRIBUTION = {

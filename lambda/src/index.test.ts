@@ -1,5 +1,6 @@
 import fetch from "cross-fetch";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { REPORT_FETCH_TIMEOUT_MS } from "./constants";
 import {
   TEST_API_ACCESS_TOKEN,
   TEST_DEVICE_ID,
@@ -17,7 +18,10 @@ vi.mock("cross-fetch", () => ({ default: vi.fn() }));
 const fetchMock = vi.mocked(fetch);
 
 function respondWithReport(xml: string) {
-  fetchMock.mockResolvedValue({ text: () => Promise.resolve(xml) } as Response);
+  fetchMock.mockResolvedValue({
+    ok: true,
+    text: () => Promise.resolve(xml),
+  } as Response);
 }
 
 function speechOf(response: Awaited<ReturnType<typeof invokeSkill>>) {
@@ -244,6 +248,49 @@ describe("reading the weather report", () => {
     );
 
     expect(speechOf(response)).toContain("Scusa, c'è stato un errore");
+  });
+
+  it("apologises when ARPAV answers with a non-2xx status", async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 503,
+      text: () => Promise.resolve(reportXml),
+    } as Response);
+
+    const response = await invokeSkill(
+      intentRequest("ReadWeatherReportIntent"),
+    );
+
+    expect(speechOf(response)).toContain("Scusa, c'è stato un errore");
+  });
+
+  it("apologises when the download times out", async () => {
+    vi.useFakeTimers();
+    // A fetch that never settles on its own but rejects when its request is
+    // aborted, like the real cross-fetch does.
+    fetchMock.mockImplementation(
+      (_url, options) =>
+        new Promise<Response>((_resolve, reject) => {
+          options?.signal?.addEventListener("abort", () => {
+            reject(new Error("The operation was aborted"));
+          });
+        }),
+    );
+
+    try {
+      const pending = invokeSkill(intentRequest("ReadWeatherReportIntent"));
+      // Drive the handler forward until it starts the download and registers
+      // its abort timer, then fast-forward to the timeout so the abort fires.
+      for (let tick = 0; tick < 1000 && !fetchMock.mock.calls.length; tick++) {
+        await vi.advanceTimersByTimeAsync(1);
+      }
+      await vi.advanceTimersByTimeAsync(REPORT_FETCH_TIMEOUT_MS);
+      const response = await pending;
+
+      expect(speechOf(response)).toContain("Scusa, c'è stato un errore");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 
