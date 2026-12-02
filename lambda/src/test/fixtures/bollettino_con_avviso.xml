@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Trimmed, hand-built variant of the ARPAV feed whose Veneto (MV) entry has a
+     non-empty avviso and fenomeniparticolari, to cover those optional sections.
+     Two bollettino and two giorno elements keep xml2js emitting arrays. -->
+<previsioni>
+<bollettini>
+<bollettino bollettinoid="MV" name="Meteo Veneto" title="Bollettino di prova">
+<evoluzionegenerale><![CDATA[Evoluzione generale di prova.]]></evoluzionegenerale>
+<avviso><![CDATA[Avviso di criticit&agrave; idrogeologica.]]></avviso>
+<fenomeniparticolari><![CDATA[Nebbia fitta sulla pianura.]]></fenomeniparticolari>
+<giorno data=" 1 dicembre">
+<img src="https://meteo.arpa.veneto.it/meteo/bollettini/it/images/map_MV_0.png.jpg" caption=" 1 dicembre" />
+<text><![CDATA[<b>Previsione: </b>Cielo coperto.]]></text>
+</giorno>
+<giorno data=" 2 dicembre">
+<img src="https://meteo.arpa.veneto.it/meteo/bollettini/it/images/map_MV_1.png.jpg" caption=" 2 dicembre" />
+<text><![CDATA[Tempo atteso: pioggia.]]></text>
+</giorno>
+</bollettino>
+<bollettino bollettinoid="DM" name="Dolomiti Meteo" title="Bollettino di prova">
+<evoluzionegenerale><![CDATA[Evoluzione generale montana.]]></evoluzionegenerale>
+<avviso></avviso>
+<fenomeniparticolari></fenomeniparticolari>
+<giorno data=" 1 dicembre">
+<img src="https://meteo.arpa.veneto.it/meteo/bollettini/it/images/map_DM_0.png.jpg" caption=" 1 dicembre" />
+<text><![CDATA[Neve.]]></text>
+</giorno>
+<giorno data=" 2 dicembre">
+<img src="https://meteo.arpa.veneto.it/meteo/bollettini/it/images/map_DM_1.png.jpg" caption=" 2 dicembre" />
+<text><![CDATA[Sereno.]]></text>
+</giorno>
+</bollettino>
+</bollettini>
+</previsioni>
