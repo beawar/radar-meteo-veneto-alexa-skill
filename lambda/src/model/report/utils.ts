@@ -3,13 +3,31 @@ import { REPORT_FETCH_TIMEOUT_MS, REPORT_XML_URL } from "../../constants";
 import { parseXml } from "../../utils";
 import type { Report } from "./types";
 
+function toArray<T>(value: T | T[] | undefined): T[] {
+  if (value === undefined) return [];
+  return Array.isArray(value) ? value : [value];
+}
+
+// xml2js (explicitArray: false) turns a lone child element into an object, so
+// restore the arrays the Report types promise.
+function normaliseReport(report: Report) {
+  const bollettini = report.previsioni.bollettini;
+  bollettini.bollettino = toArray(bollettini.bollettino);
+  for (const bollettino of bollettini.bollettino) {
+    bollettino.giorno = toArray(bollettino.giorno);
+  }
+  return report;
+}
+
 export async function parseReportXmlToObj(reportXml: string) {
+  let report: Report;
   try {
-    return await parseXml<Report>(reportXml);
+    report = await parseXml<Report>(reportXml);
   } catch (error) {
     console.error(error);
     return undefined;
   }
+  return normaliseReport(report);
 }
 
 export function findReportEntry(reportObj: Report, entryId: string) {
