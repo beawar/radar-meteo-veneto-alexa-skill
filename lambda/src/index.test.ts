@@ -257,13 +257,9 @@ describe("showing the radar", () => {
 
 describe("falling back and reflecting unknown intents", () => {
   it("answers an unrecognised intent with the fallback message and keeps the session open", async () => {
-    const response = await invokeSkill(
-      intentRequest("AMAZON.FallbackIntent"),
-    );
+    const response = await invokeSkill(intentRequest("AMAZON.FallbackIntent"));
 
-    expect(speechOf(response)).toContain(
-      "penso di non aver capito bene",
-    );
+    expect(speechOf(response)).toContain("penso di non aver capito bene");
     expect(response.response.shouldEndSession).toBe(false);
   });
 
