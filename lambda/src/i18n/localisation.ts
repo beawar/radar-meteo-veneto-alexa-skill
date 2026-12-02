@@ -10,7 +10,6 @@ export const languageStrings = {
       REPROMPT_MSG:
         "Se non sai cosa fare, prova a chiedermi aiuto. Se vuoi uscire dimmi pure stop",
       GOODBYE_MSG: ["A presto! ", "Ciao! ", "Arrivederci! ", "A dopo! "],
-      REFLECTOR_MSG: "Hai invocato l'intento {{intent}}",
       FALLBACK_MSG: "Perdonami, penso di non aver capito bene. Riprova.",
       ERROR_MSG: "Scusa, c'è stato un errore. Riprova.",
       UNSUPPORTED_DEVICE_MSG:
