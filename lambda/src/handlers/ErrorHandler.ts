@@ -11,7 +11,14 @@ export const ErrorHandler: AskErrorHandler = {
   },
   handle(handlerInput, error) {
     const speechText = handlerInput.t("ERROR_MSG");
-    console.log(`~~~~ Error handled: ${JSON.stringify(error)}`);
+    // JSON.stringify(error) is `{}` for an Error instance (its properties are
+    // non-enumerable), which hides the cause. Log name, message and stack
+    // instead, and a readable form for anything else that was thrown.
+    const details =
+      error instanceof Error
+        ? `${error.name}: ${error.message}\n${error.stack ?? ""}`
+        : String(error);
+    console.log(`~~~~ Error handled: ${details}`);
 
     return handlerInput.responseBuilder
       .speak(speechText)
