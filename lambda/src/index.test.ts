@@ -146,6 +146,23 @@ describe("reading the weather report", () => {
     expect(speech).not.toMatch(/<s>\s*<\/s>/);
   });
 
+  it("keeps decimal numbers in a single sentence", async () => {
+    respondWithReport(
+      reportXml.replace(
+        "Cielo generalmente sereno",
+        "Temperatura minima di 1.5 gradi",
+      ),
+    );
+
+    const response = await invokeSkill(
+      intentRequest("ReadWeatherReportIntent"),
+    );
+    const speech = speechOf(response);
+
+    expect(speech).toContain("1.5 gradi");
+    expect(speech).not.toMatch(/1<\/s>\s*<s>5/);
+  });
+
   it("also shows the report on devices with a screen", async () => {
     respondWithReport(reportXml);
 
