@@ -6,3 +6,13 @@ export const reportXml = readFileSync(
   path.join(__dirname, "fixtures", "bollettino_utenti.xml"),
   "utf-8",
 );
+
+/**
+ * Trimmed, hand-built variant whose Veneto Report Entry has a non-empty
+ * warning (avviso) and particular-phenomena (fenomeniparticolari) section,
+ * which the recorded real feed happens to leave empty.
+ */
+export const reportWithWarningXml = readFileSync(
+  path.join(__dirname, "fixtures", "bollettino_con_avviso.xml"),
+  "utf-8",
+);
