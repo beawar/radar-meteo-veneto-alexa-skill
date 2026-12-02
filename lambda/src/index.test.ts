@@ -1,6 +1,11 @@
 import fetch from "cross-fetch";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { intentRequest, launchRequest } from "./test/envelope";
+import {
+  intentRequest,
+  launchRequest,
+  sessionEndedRequest,
+  unhandledRequest,
+} from "./test/envelope";
 import { invokeSkill } from "./test/invoke";
 import { reportWithWarningXml, reportXml } from "./test/report-fixture";
 
@@ -247,6 +252,38 @@ describe("showing the radar", () => {
       "Questa funzionalità non è disponibile su questo dispositivo.",
     );
     expect(response.response.directives ?? []).toHaveLength(0);
+  });
+});
+
+describe("falling back and reflecting unknown intents", () => {
+  it("answers an unrecognised intent with the fallback message and keeps the session open", async () => {
+    const response = await invokeSkill(intentRequest("AMAZON.FallbackIntent"));
+
+    expect(speechOf(response)).toContain("penso di non aver capito bene");
+    expect(response.response.shouldEndSession).toBe(false);
+  });
+
+  it("reflects an unknown intent back with its name", async () => {
+    const response = await invokeSkill(intentRequest("SomeMysteryIntent"));
+
+    expect(speechOf(response)).toContain(
+      "Hai invocato l'intento SomeMysteryIntent",
+    );
+  });
+});
+
+describe("ending the session and handling errors", () => {
+  it("returns an empty response on a SessionEndedRequest", async () => {
+    const response = await invokeSkill(sessionEndedRequest());
+
+    expect(response.response.outputSpeech).toBeUndefined();
+    expect(response.response.directives ?? []).toHaveLength(0);
+  });
+
+  it("apologises via the error handler when no handler can serve the request", async () => {
+    const response = await invokeSkill(unhandledRequest());
+
+    expect(speechOf(response)).toContain("Scusa, c'è stato un errore");
   });
 });
 
