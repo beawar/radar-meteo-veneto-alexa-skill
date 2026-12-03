@@ -77,7 +77,9 @@ export function parseReportObjToSpeech(
     return buildParagraph(
       buildSentence(`${entry.titleText}:`),
       ...entry.contentText
-        .split(".")
+        // Split only on a full stop followed by whitespace or the end of the
+        // text, so decimals like "1.5" stay within one sentence.
+        .split(/\.(?=\s|$)/)
         .map((sentence) => sentence.trim())
         .filter((sentence) => sentence.length > 0)
         .map((sentence) => buildSentence(sentence)),
